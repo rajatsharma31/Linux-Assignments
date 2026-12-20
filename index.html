@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajat Sharma | Linux Assignments</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>$ Linux Assignment</h1>
+        <p>By - Rajat Sharma - BCA 1 Semester - Dezyne &Eacute;cole College</p>
+    </div>
+    <div class="main">
+        <div class="left-panel">
+            <h2>$ ls assignments/ (12)</h2>
+            <ul>
+                <li><button onclick="loadFile('assignments/assi3.sh', 1)">Program 1</button></li>
+                <li><button onclick="loadFile('assignments/assi4.sh', 2)">Program 2</button></li>
+                <li><button onclick="loadFile('assignments/assi5.sh', 3)">Program 3</button></li>
+                <li><button onclick="loadFile('assignments/assi6.sh', 4)">Program 4</button></li>
+                <li><button onclick="loadFile('assignments/assi7.sh', 5)">Program 5</button></li>
+                <li><button onclick="loadFile('assignments/assi8.sh', 6)">Program 6</button></li>
+                <li><button onclick="loadFile('assignments/assi9.sh', 7)">Program 7</button></li>
+                <li><button onclick="loadFile('assignments/assi10.sh', 8)">Program 8</button></li>
+                <li><button onclick="loadFile('assignments/assi11.sh', 9)">Program 9</button></li>
+                <li><button onclick="loadFile('assignments/assi12.sh', 10)">Program 10</button></li>
+                <li><button onclick="loadFile('assignments/assi13.sh', 11)">Program 11</button></li>
+                <li><button onclick="loadFile('assignments/assi14.sh', 12)">Program 12</button></li>
+            </ul>
+        </div>
+        <div class="right-panel">
+            <div class="prompt"><b>student@linux:~$</b> cat question.txt</div>
+            <br>
+            <h2 id="filename">Select a program</h2>
+            <br>
+            <div class="prompt"><b>student@linux:~$</b> cat program.sh</div>
+            <div class="term">
+                <div class="term-bar"><i></i><i></i><i></i><span>student@linux: ~</span></div>
+                <pre id="code"></pre>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2026 Rajat Sharma. All rights reserved.</p>
+    </div>
+</div>
+
+<script>
+var arr = [
+    "1. Write a shell script to input a three digit number and print sum of its digits.",
+    "2. Write a shell script to marks of a student in 3 subjects and display his percentage.",
+    "3. Write a shell script to input two numbers and print largest of them.",
+    "4. Write a shell script to accept the age of three students and find out the difference between the age of eldest and youngest student.",
+    "5. Write a shell script to accept an operator and two numbers from the user and display result accordingly.",
+    "6. Write a shell script to input a number and print its factorial.",
+    "7. Write a shell script to input a number and print its reverse.",
+    "8. Write a shell script to input 10 numbers in an array and sort them in ascending order.",
+    "9. Write a shell script to input 10 numbers in an array and find the count of prime numbers.",
+    "10. Write a shell script to concatenate two strings.",
+    "11. Write a shell script to convert a string into upper case and lower case.",
+    "12. Write a shell script to print number is Armstrong or not."
+];
+function loadFile(filename, index) {
+
+    fetch(filename)
+    .then(response => {
+        if (!response.ok)
+            throw new Error("Cannot load file");
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("filename").textContent =
+            arr[index - 1];
+
+        document.getElementById("code").textContent =
+            data;
+    })
+    .catch(error => {
+        document.getElementById("code").textContent =
+            error.message;
+    });
+
+}
+</script>
+</body>
+</html>
