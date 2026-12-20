@@ -1,5 +1,6 @@
 # Linux Assignments
 Live: https://linux-assignments.netlify.app/
+
 A small terminal-style website that shows my Linux shell scripting assignments. Pick a program from the left panel to see its question and the shell script on the right.
 
 **By:** Rajat Sharma
